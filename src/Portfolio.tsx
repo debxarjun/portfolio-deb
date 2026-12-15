@@ -438,14 +438,6 @@ export default function Portfolio() {
           <div className="container intro-strip__inner" data-reveal="up"><span className="availability-dot" /><p>Open to AI/ML internships, research, and good collaborations.</p><a href="#contact">Say hello <ArrowUpRight aria-hidden="true" /></a></div>
         </section>
 
-        <div className="motion-strip" aria-label="Areas of focus">
-          <p className="sr-only">Focus areas: artificial intelligence and machine learning, full-stack development, accessibility, computer vision, product design.</p>
-          <div className="motion-strip__track" aria-hidden="true">
-            <div className="motion-strip__group"><span>AI / MACHINE LEARNING</span><i>✳</i><span>FULL-STACK DEVELOPMENT</span><i>✳</i><span>ACCESSIBILITY</span><i>✳</i><span>COMPUTER VISION</span><i>✳</i><span>PRODUCT DESIGN</span><i>✳</i></div>
-            <div className="motion-strip__group"><span>AI / MACHINE LEARNING</span><i>✳</i><span>FULL-STACK DEVELOPMENT</span><i>✳</i><span>ACCESSIBILITY</span><i>✳</i><span>COMPUTER VISION</span><i>✳</i><span>PRODUCT DESIGN</span><i>✳</i></div>
-          </div>
-        </div>
-
         <section className="work-section section" id="work" aria-labelledby="work-title">
           <div className="container">
             <div className="section-heading section-heading--work" data-reveal="up">
