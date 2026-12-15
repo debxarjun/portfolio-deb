@@ -5,6 +5,8 @@ import {
   ArrowUpRight,
   BarChart3,
   BrainCircuit,
+  Car,
+
   Code2,
   Eye,
   Github,
@@ -26,7 +28,7 @@ const links = [
 ];
 
 type Project = {
-  id: "trust" | "echosight" | "student" | "hostelfix";
+  id: "trust" | "echosight" | "student" | "hostelfix" | "attendance" | "parking" | "blinkmorse";
   number: string;
   category: string;
   title: string;
@@ -51,8 +53,30 @@ const projects: Project[] = [
     icon: ShieldCheck,
   },
   {
-    id: "echosight",
+    id: "attendance",
     number: "02",
+    category: "COMPUTER VISION · FULL-STACK",
+    title: "VisageTrack",
+    description:
+      "A smart attendance platform combining face recognition with blink-based liveness checks, duplicate-safe daily records, analytics, and exportable reports.",
+    tags: ["Next.js · FastAPI", "MediaPipe · OpenCV", "PostgreSQL"],
+    href: "https://github.com/debxarjun/Smart-Attendance",
+    icon: Users,
+  },
+  {
+    id: "parking",
+    number: "03",
+    category: "SMART CITY · FULL-STACK",
+    title: "ParKing",
+    description:
+      "A role-based parking platform for live zone and slot management, entry-to-exit sessions, and automatic billing across customer and admin workspaces.",
+    tags: ["React · Express", "MongoDB", "JWT · Parking sessions"],
+    href: "https://github.com/debxarjun/smart-parking",
+    icon: Car,
+  },
+  {
+    id: "echosight",
+    number: "04",
     category: "ACCESSIBILITY · COMPUTER VISION",
     title: "EchoSight",
     description:
@@ -63,19 +87,8 @@ const projects: Project[] = [
     icon: Eye,
   },
   {
-    id: "student",
-    number: "03",
-    category: "MACHINE LEARNING · DATA QUALITY",
-    title: "Student Dropout Predictor",
-    description:
-      "On 4,424 records, this three-outcome model compares realistic first-semester features with a second-semester leakage upper bound—reporting the gap instead of hiding it.",
-    tags: ["Random Forest", "Feature engineering", "Model evaluation"],
-    href: "https://github.com/debxarjun/student-dropout-predictor",
-    icon: BarChart3,
-  },
-  {
     id: "hostelfix",
-    number: "04",
+    number: "05",
     category: "FULL-STACK · LIVE DEMO",
     title: "HostelFix",
     description:
@@ -85,8 +98,29 @@ const projects: Project[] = [
     live: "https://hostelfix-web-production.up.railway.app/",
     icon: Wrench,
   },
+  {
+    id: "blinkmorse",
+    number: "06",
+    category: "ACCESSIBILITY · COMPUTER VISION",
+    title: "Blink Morse",
+    description:
+      "An assistive input prototype that reads short and long eye blinks through a webcam, maps them to Morse dots and dashes, and decodes them into text.",
+    tags: ["Flask · OpenCV · dlib", "Blink-to-Morse", "Accessible input"],
+    href: "https://github.com/debxarjun/morse-code-to-text",
+    icon: Eye,
+  },
+  {
+    id: "student",
+    number: "07",
+    category: "MACHINE LEARNING · DATA QUALITY",
+    title: "Student Dropout Predictor",
+    description:
+      "On 4,424 records, this three-outcome model compares realistic first-semester features with a second-semester leakage upper bound—reporting the gap instead of hiding it.",
+    tags: ["Random Forest", "Feature engineering", "Model evaluation"],
+    href: "https://github.com/debxarjun/student-dropout-predictor",
+    icon: BarChart3,
+  },
 ];
-
 function ProjectVisual({ id }: { id: Project["id"] }) {
   if (id === "trust") {
     return (
@@ -123,6 +157,52 @@ function ProjectVisual({ id }: { id: Project["id"] }) {
         <div className="model-visual__head"><span className="mini-label">EARLY-WARNING MODEL</span><span className="model-pill">Random Forest</span></div>
         <div className="model-score"><div><strong>75.0<span>%</span></strong><b>Accuracy</b></div><div><strong>0.655</strong><b>Macro-F1</b></div><small>Random Forest · early-warning features</small></div>
         <div className="model-chart"><div className="model-axis"><span>FEATURES</span><span>OUTCOMES</span></div><div className="model-flow"><div><i /><i /><i /><i /></div><span className="flow-line" /><div className="outcome-nodes"><i /><i /><i /></div></div><div className="model-labels"><span>Academic signals</span><span>3 classes</span></div></div>
+      </div>
+    );
+  }
+
+  if (id === "attendance") {
+    return (
+      <div className="attendance-visual" aria-hidden="true">
+        <div className="attendance-visual__head"><span className="mini-label">VISAGETRACK / RECOGNITION</span><span className="attendance-live"><i /> LIVE</span></div>
+        <div className="attendance-scan">
+          <div className="attendance-face"><Eye /><i /></div>
+          <div className="attendance-checks"><span>BLINK LIVENESS</span><b><i /></b><span>IDENTITY MATCH</span><b><i /></b></div>
+        </div>
+        <div className="attendance-visual__foot"><span>ONE RECORD · PER DAY</span><Users /></div>
+      </div>
+    );
+  }
+
+  if (id === "parking") {
+    return (
+      <div className="parking-visual" aria-hidden="true">
+        <div className="parking-visual__head"><span className="mini-label">PARKING ZONE 01</span><span className="parking-live"><i /> SLOT MAP</span></div>
+        <div className="parking-deck">
+          <div className="parking-spots">
+            <span><i /></span><span className="parking-spots__taken"><i /></span><span><i /></span>
+            <span className="parking-spots__taken"><i /></span><span><i /></span><span><i /></span>
+          </div>
+          <div className="parking-lane"><span>ENTRY</span><i /><Car /></div>
+          <div className="parking-spots">
+            <span className="parking-spots__taken"><i /></span><span><i /></span><span><i /></span>
+            <span><i /></span><span className="parking-spots__taken"><i /></span><span><i /></span>
+          </div>
+        </div>
+        <div className="parking-visual__foot"><span>ZONE → SLOT → SESSION → EXIT</span><Car /></div>
+      </div>
+    );
+  }
+
+  if (id === "blinkmorse") {
+    return (
+      <div className="morse-visual" aria-hidden="true">
+        <div className="morse-visual__head"><span className="mini-label">BLINK TO TEXT</span><span className="morse-ready"><i /> CAMERA READY</span></div>
+        <div className="morse-stage">
+          <div className="morse-eye"><Eye /></div>
+          <div className="morse-signal"><span>SHORT / DOT</span><div><i /><i /><i /><i /><i /></div><small>· · ·　 — — —　 · · ·</small></div>
+        </div>
+        <div className="morse-output"><span>DECODED MESSAGE</span><b>SOS</b><small>WEB CAM → MORSE → TEXT</small></div>
       </div>
     );
   }
@@ -203,6 +283,8 @@ export default function Portfolio() {
             <div className="hero-art" aria-label="Portrait of Debarjun Chatterjee">
               <div className="hero-art__orbit hero-art__orbit--one" />
               <div className="hero-art__orbit hero-art__orbit--two" />
+              <div className="hero-cube" aria-hidden="true"><i /><i /><i /><i /><i /><i /><span>DC</span></div>
+              <div className="hero-core" aria-hidden="true"><i /><span /></div>
               <div className="portrait-backdrop"><span>BUILT WITH CURIOSITY</span><Sparkles aria-hidden="true" /></div>
               <div className="portrait-frame"><img src={portrait} alt="Debarjun Chatterjee" fetchPriority="high" /></div>
               <div className="floating-note floating-note--top"><span className="note-symbol"><BrainCircuit aria-hidden="true" /></span><span><b>AI with context</b><small>From research to product</small></span></div>
