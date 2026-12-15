@@ -3,7 +3,6 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  AudioLines,
   BarChart3,
   BrainCircuit,
   Code2,
@@ -14,6 +13,7 @@ import {
   Menu,
   ShieldCheck,
   Sparkles,
+  Wrench,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -26,13 +26,14 @@ const links = [
 ];
 
 type Project = {
-  id: "trust" | "echosight" | "student" | "echoguard";
+  id: "trust" | "echosight" | "student" | "hostelfix";
   number: string;
   category: string;
   title: string;
   description: string;
   tags: string[];
   href: string;
+  live?: string;
   icon: LucideIcon;
   note?: string;
 };
@@ -58,6 +59,7 @@ const projects: Project[] = [
       "An accessibility-first vision assistant concept that turns everyday visual information—from signs to packaging—into clearer, spoken guidance.",
     tags: ["Accessible design", "Vision AI", "Voice interface"],
     href: "https://github.com/debxarjun/echosight",
+    live: "https://echosight-one.vercel.app/",
     icon: Eye,
   },
   {
@@ -72,16 +74,16 @@ const projects: Project[] = [
     icon: BarChart3,
   },
   {
-    id: "echoguard",
+    id: "hostelfix",
     number: "04",
-    category: "VOICE SECURITY · HACKATHON",
-    title: "EchoGuard",
+    category: "FULL-STACK · LIVE DEMO",
+    title: "HostelFix",
     description:
-      "A conversation-security prototype that flags common social-engineering patterns and shows the reason behind each alert.",
-    tags: ["Explainable alerts", "Risk signals", "TypeScript"],
-    href: "https://github.com/debxarjun/echoguard",
-    icon: AudioLines,
-    note: "Hackathon prototype · simulated analysis only",
+      "A hostel maintenance platform for students, wardens, and technicians, with a complete complaint lifecycle, deadline escalation, duplicate suggestions, and role-based workspaces.",
+    tags: ["Flask · Python", "Role-based workflows", "SQLite · MySQL"],
+    href: "https://github.com/debxarjun/hostelfix",
+    live: "https://hostelfix-web-production.up.railway.app/",
+    icon: Wrench,
   },
 ];
 
@@ -126,15 +128,11 @@ function ProjectVisual({ id }: { id: Project["id"] }) {
   }
 
   return (
-    <div className="guard-visual" aria-hidden="true">
-      <div className="guard-phone">
-        <div className="guard-speaker" />
-        <div className="guard-transcript"><small>CALL TRANSCRIPT</small><p>“I need your code to <b>verify the account.</b>”</p></div>
-        <div className="guard-alert"><span><ShieldCheck /></span><div><b>Credential request</b><small>Reason attached to this demo alert</small></div><ArrowUpRight /></div>
-      </div>
-      <span className="guard-mark">EXPLAINABLE BY DESIGN</span>
+    <div className="hostel-visual" aria-hidden="true">
+      <div className="hostel-visual__head"><span className="mini-label">COMPLAINT WORKFLOW</span><span className="hostel-roles">3 role workspaces</span></div>
+      <div className="hostel-flow"><div className="hostel-step"><span>01</span><b>Report</b><small>Student</small></div><i /><div className="hostel-step hostel-step--active"><span>02</span><b>Assign</b><small>Warden</small></div><i /><div className="hostel-step"><span>03</span><b>Resolve</b><small>Technician</small></div></div>
+      <div className="hostel-visual__foot"><span>PRIORITY ESCALATION</span><span>STATUS · TRACKED</span></div>
     </div>
-  );
 }
 
 function ProjectCard({ project }: { project: Project }) {
@@ -156,6 +154,7 @@ function ProjectCard({ project }: { project: Project }) {
         <ul className="tag-list" aria-label="Project topics">
           {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
         </ul>
+        {project.live && <a className="project-card__live" href={project.live} target="_blank" rel="noreferrer">View live demo <ArrowUpRight aria-hidden="true" /></a>}
         {project.note && <p className="project-card__note"><span />{project.note}</p>}
       </div>
     </article>
