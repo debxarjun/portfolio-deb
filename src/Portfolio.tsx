@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type PointerEvent } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -220,8 +220,35 @@ function ProjectVisual({ id }: { id: Project["id"] }) {
 function ProjectCard({ project }: { project: Project }) {
   const Icon = project.icon;
 
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    const rotateX = ((0.5 - y / bounds.height) * 5).toFixed(2);
+    const rotateY = ((x / bounds.width - 0.5) * 5).toFixed(2);
+    const style = event.currentTarget.style;
+
+    style.setProperty("--card-rotate-x", `${rotateX}deg`);
+    style.setProperty("--card-rotate-y", `${rotateY}deg`);
+    style.setProperty("--pointer-x", `${x}px`);
+    style.setProperty("--pointer-y", `${y}px`);
+  };
+
+  const resetPointer = (event: PointerEvent<HTMLElement>) => {
+    const style = event.currentTarget.style;
+    style.removeProperty("--card-rotate-x");
+    style.removeProperty("--card-rotate-y");
+    style.removeProperty("--pointer-x");
+    style.removeProperty("--pointer-y");
+  };
+
   return (
-    <article className={`project-card project-card--${project.id}`}>
+    <article
+      className={`project-card project-card--${project.id}`}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointer}
+    >
       <div className="project-card__top">
         <span className="project-card__number">{project.number} <i>—</i> {project.category}</span>
         <Icon className="project-card__icon" strokeWidth={1.7} aria-hidden="true" />
@@ -282,10 +309,6 @@ export default function Portfolio() {
             </div>
 
             <div className="hero-art" aria-label="Portrait of Debarjun Chatterjee">
-              <div className="hero-art__orbit hero-art__orbit--one" />
-              <div className="hero-art__orbit hero-art__orbit--two" />
-              <div className="hero-cube" aria-hidden="true"><i /><i /><i /><i /><i /><i /><span>DC</span></div>
-              <div className="hero-core" aria-hidden="true"><i /><span /></div>
               <div className="portrait-backdrop"><span>BUILT WITH CURIOSITY</span><Sparkles aria-hidden="true" /></div>
               <div className="portrait-frame"><img src={portrait} alt="Debarjun Chatterjee" fetchPriority="high" /></div>
               <div className="floating-note floating-note--top"><span className="note-symbol"><BrainCircuit aria-hidden="true" /></span><span><b>AI with context</b><small>From research to product</small></span></div>
