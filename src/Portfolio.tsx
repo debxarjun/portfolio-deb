@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -125,7 +125,7 @@ const projects: Project[] = [
 function ProjectVisual({ id }: { id: Project["id"] }) {
   if (id === "trust") {
     return (
-      <div className="trust-visual" aria-hidden="true">
+      <div className="trust-visual" aria-hidden="true" data-reveal="up" data-reveal-delay="45">
         <div className="trust-visual__top">
           <span className="mini-label">CLAIM REVIEW</span>
           <span className="mini-status"><span /> Evidence mapped</span>
@@ -144,7 +144,7 @@ function ProjectVisual({ id }: { id: Project["id"] }) {
 
   if (id === "echosight") {
     return (
-      <div className="sight-visual" aria-hidden="true">
+      <div className="sight-visual" aria-hidden="true" data-reveal="up" data-reveal-delay="45">
         <div className="sight-lens"><Eye /><span /></div>
         <div className="sight-copy"><span className="mini-label">SCENE DESCRIPTION</span><b>Listen to what you see.</b><div className="sound-wave"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div></div>
         <div className="sight-language">EN <span>·</span> HI <span>·</span> BN</div>
@@ -154,7 +154,7 @@ function ProjectVisual({ id }: { id: Project["id"] }) {
 
   if (id === "student") {
     return (
-      <div className="model-visual" aria-hidden="true">
+      <div className="model-visual" aria-hidden="true" data-reveal="up" data-reveal-delay="45">
         <div className="model-visual__head"><span className="mini-label">EARLY-WARNING MODEL</span><span className="model-pill">Random Forest</span></div>
         <div className="model-score"><div><strong>75.0<span>%</span></strong><b>Accuracy</b></div><div><strong>0.655</strong><b>Macro-F1</b></div><small>Random Forest · early-warning features</small></div>
         <div className="model-chart"><div className="model-axis"><span>FEATURES</span><span>OUTCOMES</span></div><div className="model-flow"><div><i /><i /><i /><i /></div><span className="flow-line" /><div className="outcome-nodes"><i /><i /><i /></div></div><div className="model-labels"><span>Academic signals</span><span>3 classes</span></div></div>
@@ -164,7 +164,7 @@ function ProjectVisual({ id }: { id: Project["id"] }) {
 
   if (id === "attendance") {
     return (
-      <div className="attendance-visual" aria-hidden="true">
+      <div className="attendance-visual" aria-hidden="true" data-reveal="up" data-reveal-delay="45">
         <div className="attendance-visual__head"><span className="mini-label">VISAGETRACK / RECOGNITION</span><span className="attendance-live"><i /> LIVE</span></div>
         <div className="attendance-scan">
           <div className="attendance-face"><Eye /><i /></div>
@@ -177,7 +177,7 @@ function ProjectVisual({ id }: { id: Project["id"] }) {
 
   if (id === "parking") {
     return (
-      <div className="parking-visual" aria-hidden="true">
+      <div className="parking-visual" aria-hidden="true" data-reveal="up" data-reveal-delay="45">
         <div className="parking-visual__head"><span className="mini-label">PARKING ZONE 01</span><span className="parking-live"><i /> SLOT MAP</span></div>
         <div className="parking-deck">
           <div className="parking-spots">
@@ -197,7 +197,7 @@ function ProjectVisual({ id }: { id: Project["id"] }) {
 
   if (id === "blinkmorse") {
     return (
-      <div className="morse-visual" aria-hidden="true">
+      <div className="morse-visual" aria-hidden="true" data-reveal="up" data-reveal-delay="45">
         <div className="morse-visual__head"><span className="mini-label">BLINK TO TEXT</span><span className="morse-ready"><i /> CAMERA READY</span></div>
         <div className="morse-stage">
           <div className="morse-eye"><Eye /></div>
@@ -209,7 +209,7 @@ function ProjectVisual({ id }: { id: Project["id"] }) {
   }
 
   return (
-    <div className="hostel-visual" aria-hidden="true">
+    <div className="hostel-visual" aria-hidden="true" data-reveal="up" data-reveal-delay="45">
       <div className="hostel-visual__head"><span className="mini-label">COMPLAINT WORKFLOW</span><span className="hostel-roles">3 role workspaces</span></div>
       <div className="hostel-flow"><div className="hostel-step"><span>01</span><b>Report</b><small>Student</small></div><i /><div className="hostel-step hostel-step--active"><span>02</span><b>Assign</b><small>Warden</small></div><i /><div className="hostel-step"><span>03</span><b>Resolve</b><small>Technician</small></div></div>
       <div className="hostel-visual__foot"><span>PRIORITY ESCALATION</span><span>STATUS · TRACKED</span></div>
@@ -258,7 +258,7 @@ function ProjectCard({ project }: { project: Project }) {
         <Icon className="project-card__icon" strokeWidth={1.7} aria-hidden="true" />
       </div>
       <ProjectVisual id={project.id} />
-      <div className="project-card__body">
+      <div className="project-card__body" data-reveal="up" data-reveal-delay="120">
         <div className="project-card__title-row">
           <h3>{project.title}</h3>
           <a href={project.href} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} on GitHub`} className="project-card__link"><ArrowUpRight aria-hidden="true" /></a>
@@ -278,6 +278,70 @@ export default function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const projectTrackRef = useRef<HTMLDivElement>(null);
   const [activeProject, setActiveProject] = useState(0);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    let frame = 0;
+
+    const updateScrollMotion = () => {
+      const maxScroll = root.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const heroProgress = reducedMotion ? 0 : Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1);
+
+      root.style.setProperty("--page-scroll-progress", String(progress));
+      root.style.setProperty("--hero-backdrop-shift", `${-heroProgress * 22}px`);
+      root.style.setProperty("--hero-portrait-shift", `${-heroProgress * 10}px`);
+    };
+
+    const scheduleScrollMotion = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        updateScrollMotion();
+      });
+    };
+
+    updateScrollMotion();
+    window.addEventListener("scroll", scheduleScrollMotion, { passive: true });
+    window.addEventListener("resize", scheduleScrollMotion);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleScrollMotion);
+      window.removeEventListener("resize", scheduleScrollMotion);
+      if (frame) window.cancelAnimationFrame(frame);
+      root.style.removeProperty("--page-scroll-progress");
+      root.style.removeProperty("--hero-backdrop-shift");
+      root.style.removeProperty("--hero-portrait-shift");
+    };
+  }, []);
+
+  useEffect(() => {
+    const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const revealImmediately = () => targets.forEach((target) => target.classList.add("is-visible"));
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      revealImmediately();
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -44px 0px" });
+
+    targets.forEach((target) => {
+      const delay = Number.parseInt(target.dataset.revealDelay ?? "0", 10);
+      target.style.setProperty("--reveal-delay", `${Number.isFinite(delay) ? delay : 0}ms`);
+      target.classList.add("reveal-ready");
+      observer.observe(target);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   const moveProject = (direction: -1 | 1) => {
     const track = projectTrackRef.current;
@@ -326,6 +390,7 @@ export default function Portfolio() {
   return (
     <div className="site-shell" id="top">
       <a className="skip-link" href="#main">Skip to content</a>
+      <div className="scroll-progress" aria-hidden="true"><span /></div>
       <header className="site-header">
         <div className="container header-inner">
           <a href="#top" className="wordmark" aria-label="Debarjun Chatterjee, home">dc<span>.</span></a>
@@ -370,12 +435,20 @@ export default function Portfolio() {
         </section>
 
         <section className="intro-strip" aria-label="Availability">
-          <div className="container intro-strip__inner"><span className="availability-dot" /><p>Open to AI/ML internships, research, and good collaborations.</p><a href="#contact">Say hello <ArrowUpRight aria-hidden="true" /></a></div>
+          <div className="container intro-strip__inner" data-reveal="up"><span className="availability-dot" /><p>Open to AI/ML internships, research, and good collaborations.</p><a href="#contact">Say hello <ArrowUpRight aria-hidden="true" /></a></div>
         </section>
+
+        <div className="motion-strip" aria-label="Areas of focus">
+          <p className="sr-only">Focus areas: artificial intelligence and machine learning, full-stack development, accessibility, computer vision, product design.</p>
+          <div className="motion-strip__track" aria-hidden="true">
+            <div className="motion-strip__group"><span>AI / MACHINE LEARNING</span><i>✳</i><span>FULL-STACK DEVELOPMENT</span><i>✳</i><span>ACCESSIBILITY</span><i>✳</i><span>COMPUTER VISION</span><i>✳</i><span>PRODUCT DESIGN</span><i>✳</i></div>
+            <div className="motion-strip__group"><span>AI / MACHINE LEARNING</span><i>✳</i><span>FULL-STACK DEVELOPMENT</span><i>✳</i><span>ACCESSIBILITY</span><i>✳</i><span>COMPUTER VISION</span><i>✳</i><span>PRODUCT DESIGN</span><i>✳</i></div>
+          </div>
+        </div>
 
         <section className="work-section section" id="work" aria-labelledby="work-title">
           <div className="container">
-            <div className="section-heading section-heading--work">
+            <div className="section-heading section-heading--work" data-reveal="up">
               <div><p className="section-kicker"><span>01</span> SELECTED WORK</p><h2 id="work-title">Curiosity, put<br />to <em>work.</em></h2></div>
               <div className="section-heading__aside">
                 <p>Projects at the intersection of AI, real-world problems, and people-first product design.</p>
@@ -411,26 +484,26 @@ export default function Portfolio() {
 
         <section className="about-section section" id="about" aria-labelledby="about-title">
           <div className="container about-layout">
-            <div className="about-aside"><p className="section-kicker"><span>02</span> A LITTLE ABOUT ME</p><div className="about-seal"><Sparkles aria-hidden="true" /><span>Curious by<br />default.</span></div></div>
-            <div className="about-content"><h2 id="about-title">Good technology should feel <em>clear, useful,</em> and human.</h2><p>I’m studying Computer Science and Engineering with a focus on AI and Machine Learning at Vellore Institute of Technology, Chennai. I enjoy taking an idea from a question to a working interface—then asking whether the result is accurate, understandable, and genuinely helpful.</p><p>My recent work moves between explainable AI, computer vision, and machine learning evaluation. I’m especially interested in the details that make a system earn trust: good evidence, careful data, accessible interactions, and honest limits.</p><div className="about-facts"><div><span>01 / QUESTION</span><b>Start with the person</b></div><div><span>02 / BUILD</span><b>Connect the whole system</b></div><div><span>03 / CHECK</span><b>Make the limits visible</b></div></div></div>
+            <div className="about-aside" data-reveal="left"><p className="section-kicker"><span>02</span> A LITTLE ABOUT ME</p><div className="about-seal"><Sparkles aria-hidden="true" /><span>Curious by<br />default.</span></div></div>
+            <div className="about-content" data-reveal="up"><h2 id="about-title">Good technology should feel <em>clear, useful,</em> and human.</h2><p>I’m studying Computer Science and Engineering with a focus on AI and Machine Learning at Vellore Institute of Technology, Chennai. I enjoy taking an idea from a question to a working interface—then asking whether the result is accurate, understandable, and genuinely helpful.</p><p>My recent work moves between explainable AI, computer vision, and machine learning evaluation. I’m especially interested in the details that make a system earn trust: good evidence, careful data, accessible interactions, and honest limits.</p><div className="about-facts"><div><span>01 / QUESTION</span><b>Start with the person</b></div><div><span>02 / BUILD</span><b>Connect the whole system</b></div><div><span>03 / CHECK</span><b>Make the limits visible</b></div></div></div>
           </div>
         </section>
 
         <section className="toolkit-section section" id="toolkit" aria-labelledby="toolkit-title">
           <div className="container toolkit-layout">
-            <div><p className="section-kicker"><span>03</span> THE TOOLKIT</p><h2 id="toolkit-title">A toolkit for<br /><em>making things.</em></h2><p className="toolkit-summary">The tools change with the question. These are the areas I keep exploring and building with.</p></div>
-            <div className="toolkit-list">
-              <a className="toolkit-row" href="#project-trust" aria-label="View AITrustScore">
+            <div data-reveal="up"><p className="section-kicker"><span>03</span> THE TOOLKIT</p><h2 id="toolkit-title">A toolkit for<br /><em>making things.</em></h2><p className="toolkit-summary">The tools change with the question. These are the areas I keep exploring and building with.</p></div>
+            <div className="toolkit-list" data-reveal="up" data-reveal-delay="80">
+              <a className="toolkit-row" data-reveal="left" data-reveal-delay="60" href="#project-trust" aria-label="View AITrustScore">
                 <span className="toolkit-icon"><BrainCircuit aria-hidden="true" /></span>
                 <div><span>AI & DATA</span><p>Python <i>·</i> NLP <i>·</i> Explainable AI <i>·</i> Model evaluation</p></div>
                 <ArrowUpRight aria-hidden="true" />
               </a>
-              <a className="toolkit-row" href="#project-attendance" aria-label="View VisageTrack, a full-stack project">
+              <a className="toolkit-row" data-reveal="left" data-reveal-delay="60" href="#project-attendance" aria-label="View VisageTrack, a full-stack project">
                 <span className="toolkit-icon"><Code2 aria-hidden="true" /></span>
                 <div><span>PRODUCT ENGINEERING</span><p>TypeScript <i>·</i> React <i>·</i> Next.js <i>·</i> FastAPI</p></div>
                 <ArrowUpRight aria-hidden="true" />
               </a>
-              <a className="toolkit-row" href="#project-echosight" aria-label="View EchoSight, an accessibility and computer vision project">
+              <a className="toolkit-row" data-reveal="left" data-reveal-delay="60" href="#project-echosight" aria-label="View EchoSight, an accessibility and computer vision project">
                 <span className="toolkit-icon"><Eye aria-hidden="true" /></span>
                 <div><span>INTERFACES & SYSTEMS</span><p>Computer vision <i>·</i> Accessibility <i>·</i> SQL <i>·</i> MongoDB</p></div>
                 <ArrowUpRight aria-hidden="true" />
@@ -441,8 +514,8 @@ export default function Portfolio() {
 
         <section className="contact-section section" id="contact" aria-labelledby="contact-title">
           <div className="container contact-card">
-            <div className="contact-card__art" aria-hidden="true"><span>LET’S MAKE</span><div className="contact-orbit"><Sparkles /><i /><i /></div><span>SOMETHING USEFUL</span></div>
-            <div className="contact-card__content"><p className="section-kicker"><span>04</span> YOUR MOVE</p><h2 id="contact-title">Have a good<br />problem to <em>solve?</em></h2><p>I’m always glad to hear about internships, research, and projects with a thoughtful challenge.</p><a className="button button--lime" href="mailto:devchatterjee1707@gmail.com">Start a conversation <ArrowUpRight aria-hidden="true" /></a><span className="contact-email">devchatterjee1707@gmail.com</span></div>
+            <div className="contact-card__art" aria-hidden="true" data-reveal="up"><span>LET’S MAKE</span><div className="contact-orbit"><Sparkles /><i /><i /></div><span>SOMETHING USEFUL</span></div>
+            <div className="contact-card__content" data-reveal="up" data-reveal-delay="100"><p className="section-kicker"><span>04</span> YOUR MOVE</p><h2 id="contact-title">Have a good<br />problem to <em>solve?</em></h2><p>I’m always glad to hear about internships, research, and projects with a thoughtful challenge.</p><a className="button button--lime" href="mailto:devchatterjee1707@gmail.com">Start a conversation <ArrowUpRight aria-hidden="true" /></a><span className="contact-email">devchatterjee1707@gmail.com</span></div>
           </div>
         </section>
       </main>
