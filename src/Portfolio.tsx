@@ -1,595 +1,260 @@
-import heroBg from "./assets/hero-bg.jpeg";
-import portraitAsset from "./assets/debarjun.jpeg";
-
+import { useState } from "react";
 import {
-  Brain,
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  AudioLines,
+  BarChart3,
+  BrainCircuit,
   Code2,
-  Cpu,
   Eye,
-  GraduationCap,
   Github,
   Linkedin,
   Mail,
-  ArrowUpRight,
-  Bot,
-  Camera,
+  Menu,
   ShieldCheck,
-  ScanFace,
-  Gamepad2,
-  Radio,
-  BookHeart,
+  Sparkles,
+  X,
+  type LucideIcon,
 } from "lucide-react";
+import portrait from "./assets/debarjun.jpeg";
 
-const NAV = [
+const links = [
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "Selected work", href: "#work" },
+  { label: "Toolkit", href: "#toolkit" },
 ];
 
-const SKILLS = [
-  {
-    group: "AI / ML",
-    icon: Brain,
-    items: [
-      "Python",
-      "TensorFlow",
-      "PyTorch",
-      "scikit-learn",
-      "Keras",
-      "NumPy / Pandas",
-    ],
-  },
-  {
-    group: "Computer Vision",
-    icon: Eye,
-    items: [
-      "OpenCV",
-      "MediaPipe",
-      "YOLO",
-      "Face Recognition",
-      "Pose Estimation",
-    ],
-  },
-  {
-    group: "Deep Learning",
-    icon: Cpu,
-    items: [
-      "CNNs",
-      "RNN / LSTM",
-      "Transformers",
-      "Transfer Learning",
-      "Model Tuning",
-    ],
-  },
-  {
-    group: "Engineering",
-    icon: Code2,
-    items: ["TypeScript", "React", "Node.js", "FastAPI", "Git", "REST APIs"],
-  },
-];
+type Project = {
+  id: "trust" | "echosight" | "student" | "echoguard";
+  number: string;
+  category: string;
+  title: string;
+  description: string;
+  tags: string[];
+  href: string;
+  icon: LucideIcon;
+  note?: string;
+};
 
-const FEATURED = [
+const projects: Project[] = [
   {
-    title: "AI Interview",
-    blurb:
-      "AI-powered mock interview platform that evaluates answers, tone and confidence with LLM-based feedback.",
-    tags: ["LLM", "TypeScript", "Speech-to-Text"],
-    icon: Bot,
-    repo: "https://github.com/debxarjun/AI-Interview",
-  },
-  {
-    title: "Posture AI",
-    blurb:
-      "Real-time posture detection using pose estimation models — warns the user the moment slouching begins.",
-    tags: ["Computer Vision", "MediaPipe", "Python"],
-    icon: Camera,
-    repo: "https://github.com/debxarjun/posture-ai",
-  },
-  {
-    title: "Smart Attendance",
-    blurb:
-      "Face-recognition based attendance system replacing manual roll calls with a single camera feed.",
-    tags: ["Face Recognition", "TypeScript", "ML"],
-    icon: ScanFace,
-    repo: "https://github.com/debxarjun/Smart-Attendance",
-  },
-  {
-    title: "Proctor Exam",
-    blurb:
-      "Online exam proctoring with AI-driven anomaly detection — tracks gaze, multiple faces and tab switches.",
-    tags: ["CV", "Web", "Anomaly Detection"],
+    id: "trust",
+    number: "01",
+    category: "AI · RESEARCH",
+    title: "AITrustScore",
+    description:
+      "A claim-by-claim trust framework for AI-generated writing. It weighs evidence, source quality, agreement, contradictions, and certainty, then explains how each factor shaped the score.",
+    tags: ["Explainable AI", "Evidence scoring", "React · FastAPI"],
+    href: "https://github.com/debxarjun/AITrustScore",
     icon: ShieldCheck,
-    repo: "https://github.com/debxarjun/proctor-exam",
+  },
+  {
+    id: "echosight",
+    number: "02",
+    category: "ACCESSIBILITY · COMPUTER VISION",
+    title: "EchoSight",
+    description:
+      "An accessibility-first vision assistant concept that turns everyday visual information—from signs to packaging—into clearer, spoken guidance.",
+    tags: ["Accessible design", "Vision AI", "Voice interface"],
+    href: "https://github.com/debxarjun/echosight",
+    icon: Eye,
+  },
+  {
+    id: "student",
+    number: "03",
+    category: "MACHINE LEARNING · DATA QUALITY",
+    title: "Student Dropout Predictor",
+    description:
+      "On 4,424 records, this three-outcome model compares realistic first-semester features with a second-semester leakage upper bound—reporting the gap instead of hiding it.",
+    tags: ["Random Forest", "Feature engineering", "Model evaluation"],
+    href: "https://github.com/debxarjun/student-dropout-predictor",
+    icon: BarChart3,
+  },
+  {
+    id: "echoguard",
+    number: "04",
+    category: "VOICE SECURITY · HACKATHON",
+    title: "EchoGuard",
+    description:
+      "A conversation-security prototype that flags common social-engineering patterns and shows the reason behind each alert.",
+    tags: ["Explainable alerts", "Risk signals", "TypeScript"],
+    href: "https://github.com/debxarjun/echoguard",
+    icon: AudioLines,
+    note: "Hackathon prototype · simulated analysis only",
   },
 ];
 
-const CREATIVE = [
-  {
-    title: "Morse Code to Text",
-    blurb:
-      "Decoder that converts morse signals to readable text in the browser.",
-    icon: Radio,
-    repo: "https://github.com/debxarjun/morse-code-to-text",
-  },
-  {
-    title: "Nostalgic Childhood",
-    blurb: "An interactive tribute to childhood memories of the 90s and 2000s.",
-    icon: BookHeart,
-    repo: "https://github.com/debxarjun/nostalgic-childhood",
-  },
-  {
-    title: "Theme Park",
-    blurb:
-      "Browser game with interactive theme-park scenes and mini challenges.",
-    icon: Gamepad2,
-    repo: "https://github.com/debxarjun/theme-park",
-  },
-];
+function ProjectVisual({ id }: { id: Project["id"] }) {
+  if (id === "trust") {
+    return (
+      <div className="trust-visual" aria-hidden="true">
+        <div className="trust-visual__top">
+          <span className="mini-label">CLAIM REVIEW</span>
+          <span className="mini-status"><span /> Evidence mapped</span>
+        </div>
+        <div className="trust-map">
+          <div className="trust-node trust-node--claim"><span>01</span><b>Claim</b><small>Extracted</small></div>
+          <div className="trust-connector"><i /><i /><i /></div>
+          <div className="trust-node trust-node--evidence"><span>02</span><b>Evidence</b><small>Compared</small></div>
+          <div className="trust-connector"><i /><i /><i /></div>
+          <div className="trust-node trust-node--reason"><span>03</span><b>Reason</b><small>Explained</small></div>
+        </div>
+        <div className="trust-visual__bottom"><span>Evidence strength</span><div className="evidence-bars"><i /><i /><i /><i /><i /><i /><i /><i /></div><span>Source agreement</span></div>
+      </div>
+    );
+  }
 
-export default function Portfolio() {
+  if (id === "echosight") {
+    return (
+      <div className="sight-visual" aria-hidden="true">
+        <div className="sight-lens"><Eye /><span /></div>
+        <div className="sight-copy"><span className="mini-label">SCENE DESCRIPTION</span><b>Listen to what you see.</b><div className="sound-wave"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div></div>
+        <div className="sight-language">EN <span>·</span> HI <span>·</span> BN</div>
+      </div>
+    );
+  }
+
+  if (id === "student") {
+    return (
+      <div className="model-visual" aria-hidden="true">
+        <div className="model-visual__head"><span className="mini-label">EARLY-WARNING MODEL</span><span className="model-pill">Random Forest</span></div>
+        <div className="model-score"><div><strong>75.0<span>%</span></strong><b>Accuracy</b></div><div><strong>0.655</strong><b>Macro-F1</b></div><small>Random Forest · early-warning features</small></div>
+        <div className="model-chart"><div className="model-axis"><span>FEATURES</span><span>OUTCOMES</span></div><div className="model-flow"><div><i /><i /><i /><i /></div><span className="flow-line" /><div className="outcome-nodes"><i /><i /><i /></div></div><div className="model-labels"><span>Academic signals</span><span>3 classes</span></div></div>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen text-foreground">
-      <Nav />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Contact />
-      <Footer />
+    <div className="guard-visual" aria-hidden="true">
+      <div className="guard-phone">
+        <div className="guard-speaker" />
+        <div className="guard-transcript"><small>CALL TRANSCRIPT</small><p>“I need your code to <b>verify the account.</b>”</p></div>
+        <div className="guard-alert"><span><ShieldCheck /></span><div><b>Credential request</b><small>Reason attached to this demo alert</small></div><ArrowUpRight /></div>
+      </div>
+      <span className="guard-mark">EXPLAINABLE BY DESIGN</span>
     </div>
   );
 }
 
-function Nav() {
+function ProjectCard({ project }: { project: Project }) {
+  const Icon = project.icon;
+
   return (
-    <header className="fixed top-0 inset-x-0 z-50">
-      <div className="mx-auto max-w-6xl px-6 mt-4">
-        <nav className="glass rounded-full px-5 py-3 flex items-center justify-between">
-          <a href="#top" className="font-display font-semibold">
-            Debarjun Chatterjee
-          </a>
-          <ul className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
-            {NAV.map((n) => (
-              <li key={n.href}>
-                <a
-                  href={n.href}
-                  className="hover:text-foreground transition-colors"
-                >
-                  {n.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-primary text-primary-foreground px-4 py-1.5 text-sm font-medium btn-lift"
-          >
-            Hire me <ArrowUpRight className="size-3.5 icon-glow" />
-          </a>
-        </nav>
+    <article className={`project-card project-card--${project.id}`}>
+      <div className="project-card__top">
+        <span className="project-card__number">{project.number} <i>—</i> {project.category}</span>
+        <Icon className="project-card__icon" strokeWidth={1.7} aria-hidden="true" />
       </div>
-    </header>
+      <ProjectVisual id={project.id} />
+      <div className="project-card__body">
+        <div className="project-card__title-row">
+          <h3>{project.title}</h3>
+          <a href={project.href} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} on GitHub`} className="project-card__link"><ArrowUpRight aria-hidden="true" /></a>
+        </div>
+        <p>{project.description}</p>
+        <ul className="tag-list" aria-label="Project topics">
+          {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+        </ul>
+        {project.note && <p className="project-card__note"><span />{project.note}</p>}
+      </div>
+    </article>
   );
 }
 
-function Hero() {
+export default function Portfolio() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden pt-36 pb-12 md:pt-44 md:pb-16"
-    >
-      <div className="absolute inset-0 -z-10">
-        <img
-          src={heroBg}
-          alt=""
-          width={1920}
-          height={1080}
-          className="size-full object-cover opacity-50"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/70 to-background" />
-        <div className="absolute inset-0 grid-bg opacity-40" />
-      </div>
-
-      <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-[1.3fr_1fr] gap-12 items-center">
-        <div>
-          <div className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs text-muted-foreground mb-6">
-            <span className="size-1.5 rounded-full bg-primary animate-pulse-glow" />
-            Available for AI/ML internships & collaborations
-          </div>
-          <h1 className="text-5xl md:text-7xl font-bold leading-[1.05]">
-            Building <span className="text-gradient">intelligent</span> systems
-            <br />
-            with code & curiosity.
-          </h1>
-          <p className="mt-6 max-w-xl text-muted-foreground text-lg">
-            I'm{" "}
-            <span className="text-foreground font-medium">
-              Debarjun Chatterjee
-            </span>{" "}
-            — a Computer Science Engineering student specializing in AI/ML. I
-            design and ship machine learning products that bridge research and
-            real-world impact.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-5 py-3 text-sm font-medium text-primary-foreground btn-lift"
-            >
-              See my work <ArrowUpRight className="size-4 icon-glow" />
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium hover:bg-secondary btn-lift"
-            >
-              Get in touch
-            </a>
-          </div>
-          <div className="mt-10 flex items-center gap-6 text-sm text-muted-foreground">
-            <a
-              href="https://github.com/debxarjun"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 hover:text-foreground btn-lift"
-            >
-              <Github className="size-4 icon-glow" /> GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/debarjun-chatterjee/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 hover:text-foreground btn-lift"
-            >
-              <Linkedin className="size-4 icon-glow" /> LinkedIn
-            </a>
-            <a
-              href="mailto:devchatterjee1707@gmail.com"
-              className="inline-flex items-center gap-2 hover:text-foreground btn-lift"
-            >
-              <Mail className="size-4 icon-glow" /> Email
-            </a>
-          </div>
+    <div className="site-shell" id="top">
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="site-header">
+        <div className="container header-inner">
+          <a href="#top" className="wordmark" aria-label="Debarjun Chatterjee, home">dc<span>.</span></a>
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
+          </nav>
+          <a className="header-contact" href="#contact">Let’s talk <ArrowUpRight aria-hidden="true" /></a>
+          <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-nav" onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
         </div>
+        {menuOpen && <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">{links.map((link) => <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}<ArrowUpRight aria-hidden="true" /></a>)}<a href="#contact" onClick={() => setMenuOpen(false)}>Contact<ArrowUpRight aria-hidden="true" /></a></nav>}
+      </header>
 
-        <div className="relative flex flex-col items-center gap-8 animate-float">
-          {/* Code Card */}
-          <div className="w-full max-w-sm rounded-2xl bg-[#0d1117] border border-[#30363d] p-5 shadow-xl font-mono text-sm overflow-hidden card-3d">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="size-3 rounded-full bg-[#ff5f56]" />
-              <span className="size-3 rounded-full bg-[#ffbd2e]" />
-              <span className="size-3 rounded-full bg-[#27c93f]" />
-              <span className="ml-2 text-xs text-[#8b949e]">debarjun.py</span>
-            </div>
-            <div className="space-y-1 leading-relaxed">
-              <p>
-                <span className="text-[#ff7b72]">class</span>{" "}
-                <span className="text-[#ffa657]">Engineer</span>:
-              </p>
-              <p className="pl-4">
-                <span className="text-[#79c0ff]">name</span> ={" "}
-                <span className="text-[#a5d6ff]">"Debarjun"</span>
-              </p>
-              <p className="pl-4">
-                <span className="text-[#79c0ff]">role</span> ={" "}
-                <span className="text-[#a5d6ff]">"Full Stack Developer"</span>
-              </p>
-              <p className="pl-4">
-                <span className="text-[#79c0ff]">focus</span> = [
-                <span className="text-[#a5d6ff]">"CV"</span>,{" "}
-                <span className="text-[#a5d6ff]">"DL"</span>,{" "}
-                <span className="text-[#a5d6ff]">"LLMs"</span>]
-              </p>
-              <p className="pl-4">
-                <span className="text-[#79c0ff]">stack</span> = [
-                <span className="text-[#a5d6ff]">"PyTorch"</span>,
-              </p>
-              <p className="pl-10">
-                <span className="text-[#a5d6ff]">"TensorFlow"</span>,
-              </p>
-              <p className="pl-10">
-                <span className="text-[#a5d6ff]">"OpenCV"</span>]
-              </p>
-              <br />
-              <p>
-                <span className="text-[#ff7b72]">def</span>{" "}
-                <span className="text-[#d2a8ff]">ship</span>(
-                <span className="text-[#ffa657]">self</span>):
-              </p>
-              <p className="pl-4">
-                <span className="text-[#ff7b72]">return</span>{" "}
-                <span className="text-[#a5d6ff]">"models in production"</span>
-              </p>
-            </div>
-            <div className="mt-4 -mx-5 -mb-5 px-5 py-3 bg-[#161b22] border-t border-[#30363d] flex items-center gap-3">
-              <span className="text-xs text-[#8b949e]">Now Learning</span>
-              <span className="text-xs text-primary font-medium">
-                Transformers · RAG · MLOps
-              </span>
-            </div>
-          </div>
-
-          {/* Photo */}
-          <div className="relative card-3d">
-            <div className="absolute -inset-6 bg-gradient-primary opacity-40 blur-2xl rounded-full animate-pulse-glow" />
-            <div className="absolute -inset-1 rounded-full bg-gradient-primary opacity-70 blur-lg" />
-            <div className="relative size-60 md:size-72 rounded-full overflow-hidden border-2 border-primary/40 shadow-glow ring-4 ring-primary/20">
-              <img
-                src={portraitAsset}
-                alt="Debarjun Chatterjee"
-                className="size-full object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 glass rounded-2xl px-4 py-1.5 text-xs whitespace-nowrap">
-              <span className="font-mono text-primary">
-                Full Stack Developer
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function About() {
-  const stats = [
-    { k: "10+", v: "Projects shipped" },
-    { k: "4+", v: "AI/ML products" },
-    { k: "CSE", v: "AI/ML specialization" },
-  ];
-  return (
-    <section id="about" className="pt-10 pb-24">
-      <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-[1fr_1.4fr] gap-12">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-primary mb-3">
-            About
-          </p>
-          <h2 className="text-4xl md:text-5xl font-bold">
-            Engineer at the intersection of{" "}
-            <span className="text-gradient">data and design</span>.
-          </h2>
-        </div>
-        <div className="space-y-5 text-muted-foreground leading-relaxed text-lg">
-          <p>
-            I'm a Computer Science Engineering student specializing in{" "}
-            <span className="text-foreground">
-              Artificial Intelligence and Machine Learning
-            </span>
-            . My focus is on building systems that{" "}
-            <span className="text-foreground">see, understand and reason</span>{" "}
-            — from real-time computer vision tools to LLM-driven products that
-            feel genuinely helpful.
-          </p>
-          <p>
-            I'm also a{" "}
-            <span className="text-foreground">full-stack developer</span> who
-            crafts end-to-end web experiences — designing intuitive frontends,
-            building robust backends, and shipping complete websites from idea
-            to deployment. I love turning concepts into live, interactive
-            products people actually use.
-          </p>
-          <p className="inline-flex items-center gap-2 text-sm">
-            <GraduationCap className="size-4 text-primary" />
-            B.Tech CSE (AI/ML) · India
-          </p>
-          <div className="grid grid-cols-3 gap-4 pt-4">
-            {stats.map((s) => (
-              <div key={s.v} className="glass rounded-2xl p-5 card-3d">
-                <div className="text-3xl font-display font-bold text-gradient">
-                  {s.k}
-                </div>
-                <div className="text-xs text-muted-foreground mt-1">{s.v}</div>
+      <main id="main">
+        <section className="hero-section" aria-labelledby="hero-title">
+          <div className="container hero-layout">
+            <div className="hero-copy">
+              <p className="eyebrow"><span className="eyebrow-dot" /> COMPUTER SCIENCE · AI / ML</p>
+              <h1 id="hero-title">Making ideas<br />work in the <em>real world.</em></h1>
+              <p className="hero-intro">I’m <strong>Debarjun Chatterjee</strong> — a CSE student at VIT Chennai, building thoughtful AI and full-stack experiences that make technology more useful to people.</p>
+              <div className="hero-actions">
+                <a className="button button--dark" href="#work">Explore selected work <ArrowDown aria-hidden="true" /></a>
+                <a className="text-link" href="#about">A little about me <ArrowRight aria-hidden="true" /></a>
               </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Skills() {
-  return (
-    <section id="skills" className="pt-10 pb-12">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="flex items-end justify-between flex-wrap gap-4 mb-12">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-primary mb-3">
-              Stack
-            </p>
-            <h2 className="text-4xl md:text-5xl font-bold">
-              Tools I reach for.
-            </h2>
-          </div>
-          <p className="text-muted-foreground max-w-md">
-            A focused toolkit for shipping AI from notebook to production.
-          </p>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {SKILLS.map((s) => (
-            <div key={s.group} className="glass rounded-2xl p-6 card-3d group">
-              <div className="size-11 rounded-xl bg-gradient-primary grid place-items-center mb-5 group-hover:scale-110 transition-transform">
-                <s.icon className="size-5 text-primary-foreground" />
+              <div className="hero-socials" aria-label="Social links">
+                <a href="https://github.com/debxarjun" target="_blank" rel="noreferrer"><Github aria-hidden="true" /> GitHub</a>
+                <a href="https://www.linkedin.com/in/debarjun-chatterjee/" target="_blank" rel="noreferrer"><Linkedin aria-hidden="true" /> LinkedIn</a>
+                <a href="mailto:devchatterjee1707@gmail.com"><Mail aria-hidden="true" /> Email</a>
               </div>
-              <h3 className="font-display font-semibold mb-3">{s.group}</h3>
-              <ul className="space-y-1.5 text-sm text-muted-foreground">
-                {s.items.map((i) => (
-                  <li key={i} className="flex items-center gap-2">
-                    <span className="size-1 rounded-full bg-primary" /> {i}
-                  </li>
-                ))}
-              </ul>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
+
+            <div className="hero-art" aria-label="Portrait of Debarjun Chatterjee">
+              <div className="hero-art__orbit hero-art__orbit--one" />
+              <div className="hero-art__orbit hero-art__orbit--two" />
+              <div className="portrait-backdrop"><span>BUILT WITH CURIOSITY</span><Sparkles aria-hidden="true" /></div>
+              <div className="portrait-frame"><img src={portrait} alt="Debarjun Chatterjee" fetchPriority="high" /></div>
+              <div className="floating-note floating-note--top"><span className="note-symbol"><BrainCircuit aria-hidden="true" /></span><span><b>AI with context</b><small>From research to product</small></span></div>
+              <div className="floating-note floating-note--bottom"><span className="note-symbol note-symbol--blue"><Code2 aria-hidden="true" /></span><span><b>Built end to end</b><small>Design · data · delivery</small></span></div>
+              <span className="hero-index">DC / {new Date().getFullYear()}</span>
+            </div>
+          </div>
+          <div className="container hero-footnote"><span>VIT CHENNAI · INDIA</span><span>AI / ML · PRODUCT ENGINEERING · CREATIVE CODE</span></div>
+        </section>
+
+        <section className="intro-strip" aria-label="Availability">
+          <div className="container intro-strip__inner"><span className="availability-dot" /><p>Open to AI/ML internships, research, and good collaborations.</p><a href="#contact">Say hello <ArrowUpRight aria-hidden="true" /></a></div>
+        </section>
+
+        <section className="work-section section" id="work" aria-labelledby="work-title">
+          <div className="container">
+            <div className="section-heading section-heading--work">
+              <div><p className="section-kicker"><span>01</span> SELECTED WORK</p><h2 id="work-title">Curiosity, put<br />to <em>work.</em></h2></div>
+              <div className="section-heading__aside"><p>Projects at the intersection of AI, real-world problems, and people-first product design.</p><a href="https://github.com/debxarjun?tab=repositories" target="_blank" rel="noreferrer">All repositories <ArrowUpRight aria-hidden="true" /></a></div>
+            </div>
+            <div className="project-grid">{projects.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
+          </div>
+        </section>
+
+        <section className="about-section section" id="about" aria-labelledby="about-title">
+          <div className="container about-layout">
+            <div className="about-aside"><p className="section-kicker"><span>02</span> A LITTLE ABOUT ME</p><div className="about-seal"><Sparkles aria-hidden="true" /><span>Curious by<br />default.</span></div></div>
+            <div className="about-content"><h2 id="about-title">Good technology should feel <em>clear, useful,</em> and human.</h2><p>I’m studying Computer Science and Engineering with a focus on AI and Machine Learning at Vellore Institute of Technology, Chennai. I enjoy taking an idea from a question to a working interface—then asking whether the result is accurate, understandable, and genuinely helpful.</p><p>My recent work moves between explainable AI, computer vision, and machine learning evaluation. I’m especially interested in the details that make a system earn trust: good evidence, careful data, accessible interactions, and honest limits.</p><div className="about-facts"><div><span>01 / QUESTION</span><b>Start with the person</b></div><div><span>02 / BUILD</span><b>Connect the whole system</b></div><div><span>03 / CHECK</span><b>Make the limits visible</b></div></div></div>
+          </div>
+        </section>
+
+        <section className="toolkit-section section" id="toolkit" aria-labelledby="toolkit-title">
+          <div className="container toolkit-layout">
+            <div><p className="section-kicker"><span>03</span> THE TOOLKIT</p><h2 id="toolkit-title">A toolkit for<br /><em>making things.</em></h2><p className="toolkit-summary">The tools change with the question. These are the areas I keep exploring and building with.</p></div>
+            <div className="toolkit-list">
+              <div className="toolkit-row"><span className="toolkit-icon"><BrainCircuit aria-hidden="true" /></span><div><span>AI & DATA</span><p>Python <i>·</i> NLP <i>·</i> Explainable AI <i>·</i> Model evaluation</p></div><ArrowUpRight aria-hidden="true" /></div>
+              <div className="toolkit-row"><span className="toolkit-icon"><Code2 aria-hidden="true" /></span><div><span>PRODUCT ENGINEERING</span><p>TypeScript <i>·</i> React <i>·</i> Next.js <i>·</i> FastAPI</p></div><ArrowUpRight aria-hidden="true" /></div>
+              <div className="toolkit-row"><span className="toolkit-icon"><Eye aria-hidden="true" /></span><div><span>INTERFACES & SYSTEMS</span><p>Computer vision <i>·</i> Accessibility <i>·</i> SQL <i>·</i> MongoDB</p></div><ArrowUpRight aria-hidden="true" /></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-section section" id="contact" aria-labelledby="contact-title">
+          <div className="container contact-card">
+            <div className="contact-card__art" aria-hidden="true"><span>LET’S MAKE</span><div className="contact-orbit"><Sparkles /><i /><i /></div><span>SOMETHING USEFUL</span></div>
+            <div className="contact-card__content"><p className="section-kicker"><span>04</span> YOUR MOVE</p><h2 id="contact-title">Have a good<br />problem to <em>solve?</em></h2><p>I’m always glad to hear about internships, research, and projects with a thoughtful challenge.</p><a className="button button--lime" href="mailto:devchatterjee1707@gmail.com">Start a conversation <ArrowUpRight aria-hidden="true" /></a><span className="contact-email">devchatterjee1707@gmail.com</span></div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer"><div className="container footer-inner"><a href="#top" className="wordmark" aria-label="Back to top">dc<span>.</span></a><p>Made with curiosity, in Chennai.</p><div><a href="https://github.com/debxarjun" target="_blank" rel="noreferrer" aria-label="GitHub"><Github aria-hidden="true" /></a><a href="https://www.linkedin.com/in/debarjun-chatterjee/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin aria-hidden="true" /></a><a href="mailto:devchatterjee1707@gmail.com" aria-label="Email"><Mail aria-hidden="true" /></a></div><span>© {new Date().getFullYear()} DEBARJUN CHATTERJEE</span></div></footer>
+    </div>
   );
 }
 
-function Projects() {
-  return (
-    <section id="projects" className="pt-10 pb-12">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="flex items-end justify-between flex-wrap gap-4 mb-12">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-primary mb-3">
-              Selected work
-            </p>
-            <h2 className="text-4xl md:text-5xl font-bold">
-              AI/ML <span className="text-gradient">projects</span>.
-            </h2>
-          </div>
-          <a
-            href="https://github.com/debxarjun"
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5"
-          >
-            All repos on GitHub <ArrowUpRight className="size-3.5" />
-          </a>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {FEATURED.map((p) => (
-            <a
-              key={p.title}
-              href={p.repo}
-              target="_blank"
-              rel="noreferrer"
-              className="group glass rounded-3xl p-6 card-3d"
-            >
-              <div className="flex items-start justify-between mb-6">
-                <div className="size-12 rounded-2xl bg-gradient-primary grid place-items-center">
-                  <p.icon className="size-5 text-primary-foreground" />
-                </div>
-                <ArrowUpRight className="size-5 text-muted-foreground group-hover:text-primary group-hover:rotate-12 transition-all" />
-              </div>
-              <h3 className="text-xl font-display font-semibold mb-2">
-                {p.title}
-              </h3>
-              <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-                {p.blurb}
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {p.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="text-[10px] font-mono uppercase tracking-wider rounded-full border border-border px-2 py-0.5 text-muted-foreground"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </a>
-          ))}
-        </div>
-
-        <div className="mt-16">
-          <h3 className="font-display text-2xl font-semibold mb-6">
-            Creative experiments
-          </h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {CREATIVE.map((p) => (
-              <a
-                key={p.title}
-                href={p.repo}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-start gap-4 glass rounded-2xl p-5 card-3d"
-              >
-                <div className="size-10 rounded-xl bg-secondary grid place-items-center shrink-0">
-                  <p.icon className="size-4 text-primary" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h4 className="font-medium truncate">{p.title}</h4>
-                    <ArrowUpRight className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                  </div>
-                  <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                    {p.blurb}
-                  </p>
-                </div>
-              </a>
-            ))}
-          </div>
-          <div className="mt-6 flex justify-center">
-            <a
-              href="https://github.com/debxarjun"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-2.5 text-sm font-medium hover:bg-secondary transition-colors"
-            >
-              See more <ArrowUpRight className="size-4" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  return (
-    <section id="contact" className="pt-10 pb-16">
-      <div className="mx-auto max-w-4xl px-6">
-        <div className="relative glass rounded-3xl p-10 md:p-16 text-center overflow-hidden">
-          <div
-            className="absolute inset-0 -z-10 opacity-50"
-            style={{ background: "var(--gradient-radial)" }}
-          />
-          <p className="font-mono text-xs uppercase tracking-widest text-primary mb-4">
-            Contact
-          </p>
-          <h2 className="text-4xl md:text-6xl font-bold">
-            Let's build something{" "}
-            <span className="text-gradient">intelligent</span>.
-          </h2>
-          <p className="mt-5 text-muted-foreground max-w-xl mx-auto">
-            Have an AI/ML idea, a research collaboration, or an internship
-            opportunity? I'd love to hear about it.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="mailto:devchatterjee1707@gmail.com"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-6 py-3 font-medium text-primary-foreground btn-lift"
-            >
-              <Mail className="size-4 icon-glow" /> devchatterjee1707@gmail.com
-            </a>
-            <a
-              href="https://www.linkedin.com/in/debarjun-chatterjee/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 font-medium hover:bg-secondary btn-lift"
-            >
-              <Linkedin className="size-4 icon-glow" /> LinkedIn
-            </a>
-            <a
-              href="https://github.com/debxarjun"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 font-medium hover:bg-secondary btn-lift"
-            >
-              <Github className="size-4 icon-glow" /> GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="border-t border-border/50 py-10 text-center text-sm text-muted-foreground">
-      <div className="mx-auto max-w-6xl px-6 flex flex-wrap items-center justify-between gap-3">
-        <span>
-          © {new Date().getFullYear()} Debarjun Chatterjee · CSE (AI/ML)
-        </span>
-        <span className="font-mono text-xs">
-          Crafted with code, coffee & curiosity.
-        </span>
-      </div>
-    </footer>
-  );
-}
