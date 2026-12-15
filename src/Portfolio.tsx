@@ -15,6 +15,7 @@ import {
   Menu,
   ShieldCheck,
   Sparkles,
+  Users,
   Wrench,
   X,
   type LucideIcon,
