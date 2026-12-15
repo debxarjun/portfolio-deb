@@ -289,13 +289,17 @@ svg { display: block; }
 .toolkit-layout h2 { font-size: clamp(45px, 5.7vw, 70px); }
 .toolkit-summary { max-width: 330px; margin: 21px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .toolkit-list { border-top: 1px solid var(--line); }
-.toolkit-row { display: grid; min-height: 105px; grid-template-columns: 44px 1fr 20px; align-items: center; gap: 17px; border-bottom: 1px solid var(--line); }
-.toolkit-icon { display: grid; width: 41px; height: 41px; place-items: center; border: 1px solid #d6dad0; border-radius: 50%; background: #edf0e7; }
+.toolkit-row { display: grid; min-height: 105px; grid-template-columns: 44px 1fr 20px; align-items: center; gap: 17px; margin-inline: -8px; padding-inline: 8px; border-bottom: 1px solid var(--line); border-radius: 8px; cursor: pointer; transition: background 180ms ease, transform 180ms ease; }
+.toolkit-row:hover { transform: translateX(3px); background: linear-gradient(90deg, rgb(99 114 233 / 7%), transparent 72%); }
+.toolkit-row:hover .toolkit-icon { border-color: rgb(99 114 233 / 35%); background: #fbfcf7; box-shadow: 0 7px 18px rgb(47 58 139 / 11%); }
+.toolkit-row:focus-visible { border-radius: 8px; }
+.toolkit-icon { display: grid; width: 41px; height: 41px; place-items: center; border: 1px solid #d6dad0; border-radius: 50%; background: #edf0e7; transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease; }
 .toolkit-icon svg { width: 17px; height: 17px; color: var(--blue); }
 .toolkit-row > div > span { color: #777c72; font-family: Consolas, monospace; font-size: 8px; letter-spacing: .12em; }
 .toolkit-row p { margin: 8px 0 0; color: var(--ink); font-size: 12px; font-weight: 590; }
 .toolkit-row p i { padding-inline: 3px; color: #969c90; font-style: normal; }
-.toolkit-row > svg { width: 14px; height: 14px; color: #858a80; }
+.toolkit-row > svg { width: 14px; height: 14px; color: #858a80; transition: color 180ms ease, transform 180ms ease; }
+.toolkit-row:hover > svg { color: var(--blue); transform: translate(4px, -3px); }
 
 /* Contact */
 .contact-section { padding: 0 0 100px; }
