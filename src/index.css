@@ -75,13 +75,13 @@ svg { display: block; }
 .hero-socials a:hover { color: var(--ink); }
 .hero-socials svg { width: 15px; height: 15px; }
 .hero-art { position: relative; min-height: 525px; animation: rise-in 850ms 100ms both; }
-.portrait-backdrop { position: absolute; top: 8%; left: 14%; width: 72%; height: 80%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 24px; overflow: hidden; border-radius: 44% 44% 19px 19px; background: var(--lime); transform: rotate(3deg); }
+.portrait-backdrop { position: absolute; top: 8%; left: 14%; width: 72%; height: 80%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 24px; overflow: hidden; border-radius: 44% 44% 19px 19px; background: var(--lime); transform: translate3d(0, var(--hero-backdrop-shift, 0px), 0) rotate(3deg); }
 .portrait-backdrop::before, .portrait-backdrop::after { position: absolute; width: 270px; height: 270px; border: 1px solid rgb(27 29 24 / 16%); border-radius: 50%; content: ""; }
 .portrait-backdrop::before { top: 13%; left: -18%; }
 .portrait-backdrop::after { right: -20%; bottom: 2%; width: 210px; height: 210px; }
 .portrait-backdrop > span { z-index: 1; align-self: flex-start; font-family: "SFMono-Regular", Consolas, monospace; font-size: 9px; letter-spacing: .16em; }
 .portrait-backdrop > svg { z-index: 1; align-self: flex-end; width: 32px; height: 32px; }
-.portrait-frame { position: absolute; top: 13%; left: 21%; width: 62%; height: 76%; overflow: hidden; border: 7px solid var(--paper); border-radius: 45% 45% 15px 15px; background: #d4d6cb; transform: rotate(-2deg); box-shadow: 0 22px 55px rgb(33 39 24 / 19%); }
+.portrait-frame { position: absolute; top: 13%; left: 21%; width: 62%; height: 76%; overflow: hidden; border: 7px solid var(--paper); border-radius: 45% 45% 15px 15px; background: #d4d6cb; transform: translate3d(0, var(--hero-portrait-shift, 0px), 0) rotate(-2deg); box-shadow: 0 22px 55px rgb(33 39 24 / 19%); }
 .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 37%; }
 .floating-note { position: absolute; z-index: 3; display: flex; align-items: center; gap: 11px; padding: 12px 15px 12px 11px; border: 1px solid rgb(27 29 24 / 8%); border-radius: 12px; background: #fbfcf7; box-shadow: 0 14px 32px rgb(31 36 24 / 12%); animation: float 6s ease-in-out infinite; }
 .floating-note--top { top: 20%; right: -1%; }
@@ -477,8 +477,31 @@ svg { display: block; }
   .footer-inner > div { grid-column: 1; grid-row: 2; }
   .footer-inner > span { grid-column: 2; grid-row: 2; }
 }
+
+/* Scroll-driven motion */
+.scroll-progress { position: fixed; z-index: 45; inset: 0 0 auto; height: 3px; overflow: hidden; pointer-events: none; }
+.scroll-progress > span { display: block; width: 100%; height: 100%; transform: scaleX(var(--page-scroll-progress, 0)); transform-origin: left center; background: linear-gradient(90deg, var(--blue), var(--lime), var(--coral)); }
+
+.motion-strip { overflow: hidden; padding-block: 16px; color: var(--lime); background: #242820; }
+.motion-strip__track { display: flex; width: max-content; animation: ticker-loop 28s linear infinite; }
+.motion-strip__group { display: flex; flex: none; align-items: center; gap: 25px; padding-right: 25px; white-space: nowrap; }
+.motion-strip__group span { font-family: Consolas, monospace; font-size: 10px; font-weight: 650; letter-spacing: .14em; }
+.motion-strip__group i { color: var(--coral); font-size: 14px; font-style: normal; }
+
+.reveal-ready { opacity: 0; translate: 0 26px; filter: blur(4px); transition: opacity 720ms cubic-bezier(.2,.7,.2,1), translate 720ms cubic-bezier(.2,.7,.2,1), filter 720ms cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+.reveal-ready[data-reveal="left"] { translate: -24px 0; }
+.reveal-ready.is-visible { opacity: 1; translate: none; filter: none; }
+
+@keyframes ticker-loop { to { transform: translateX(-50%); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .project-card { transform: none !important; }
+  .reveal-ready { opacity: 1 !important; translate: none !important; filter: none !important; }
+  .motion-strip { overflow-x: auto; scrollbar-width: none; }
+  .motion-strip::-webkit-scrollbar { display: none; }
+  .motion-strip__track { width: max-content; animation: none !important; }
+  .motion-strip__group:nth-child(2) { display: none; }
+  .motion-strip__group { gap: 16px; padding-inline: 20px; }
 }
 
