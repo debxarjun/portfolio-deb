@@ -245,6 +245,7 @@ function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article
+      id={`project-${project.id}`}
       className={`project-card project-card--${project.id}`}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPointer}
@@ -344,9 +345,21 @@ export default function Portfolio() {
           <div className="container toolkit-layout">
             <div><p className="section-kicker"><span>03</span> THE TOOLKIT</p><h2 id="toolkit-title">A toolkit for<br /><em>making things.</em></h2><p className="toolkit-summary">The tools change with the question. These are the areas I keep exploring and building with.</p></div>
             <div className="toolkit-list">
-              <div className="toolkit-row"><span className="toolkit-icon"><BrainCircuit aria-hidden="true" /></span><div><span>AI & DATA</span><p>Python <i>·</i> NLP <i>·</i> Explainable AI <i>·</i> Model evaluation</p></div><ArrowUpRight aria-hidden="true" /></div>
-              <div className="toolkit-row"><span className="toolkit-icon"><Code2 aria-hidden="true" /></span><div><span>PRODUCT ENGINEERING</span><p>TypeScript <i>·</i> React <i>·</i> Next.js <i>·</i> FastAPI</p></div><ArrowUpRight aria-hidden="true" /></div>
-              <div className="toolkit-row"><span className="toolkit-icon"><Eye aria-hidden="true" /></span><div><span>INTERFACES & SYSTEMS</span><p>Computer vision <i>·</i> Accessibility <i>·</i> SQL <i>·</i> MongoDB</p></div><ArrowUpRight aria-hidden="true" /></div>
+              <a className="toolkit-row" href="#project-trust" aria-label="View AITrustScore">
+                <span className="toolkit-icon"><BrainCircuit aria-hidden="true" /></span>
+                <div><span>AI & DATA</span><p>Python <i>·</i> NLP <i>·</i> Explainable AI <i>·</i> Model evaluation</p></div>
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+              <a className="toolkit-row" href="#project-attendance" aria-label="View VisageTrack, a full-stack project">
+                <span className="toolkit-icon"><Code2 aria-hidden="true" /></span>
+                <div><span>PRODUCT ENGINEERING</span><p>TypeScript <i>·</i> React <i>·</i> Next.js <i>·</i> FastAPI</p></div>
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+              <a className="toolkit-row" href="#project-echosight" aria-label="View EchoSight, an accessibility and computer vision project">
+                <span className="toolkit-icon"><Eye aria-hidden="true" /></span>
+                <div><span>INTERFACES & SYSTEMS</span><p>Computer vision <i>·</i> Accessibility <i>·</i> SQL <i>·</i> MongoDB</p></div>
+                <ArrowUpRight aria-hidden="true" />
+              </a>
             </div>
           </div>
         </section>
