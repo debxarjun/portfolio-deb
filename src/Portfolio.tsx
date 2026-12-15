@@ -1,4 +1,4 @@
-import { useState, type PointerEvent } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -246,6 +246,9 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <article
       id={`project-${project.id}`}
+      role="group"
+      aria-roledescription="slide"
+      aria-label={`Project ${project.number} of ${projects.length}: ${project.title}`}
       className={`project-card project-card--${project.id}`}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPointer}
@@ -273,6 +276,52 @@ function ProjectCard({ project }: { project: Project }) {
 
 export default function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const projectTrackRef = useRef<HTMLDivElement>(null);
+  const [activeProject, setActiveProject] = useState(0);
+
+  const moveProject = (direction: -1 | 1) => {
+    const track = projectTrackRef.current;
+    if (!track) return;
+
+    const cards = Array.from(track.querySelectorAll<HTMLElement>(".project-card"));
+    const nextIndex = Math.max(0, Math.min(cards.length - 1, activeProject + direction));
+    const trackStyle = window.getComputedStyle(track);
+    const trackStart =
+      track.getBoundingClientRect().left +
+      track.clientLeft +
+      (Number.parseFloat(trackStyle.paddingLeft) || 0);
+    const distance = cards[nextIndex].getBoundingClientRect().left - trackStart;
+
+    track.scrollBy({
+      left: distance,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+    setActiveProject(nextIndex);
+  };
+
+  const updateActiveProject = (event: React.UIEvent<HTMLDivElement>) => {
+    const track = event.currentTarget;
+    const cards = Array.from(track.querySelectorAll<HTMLElement>(".project-card"));
+    if (!cards.length) return;
+
+    const trackStyle = window.getComputedStyle(track);
+    const trackStart =
+      track.getBoundingClientRect().left +
+      track.clientLeft +
+      (Number.parseFloat(trackStyle.paddingLeft) || 0);
+    let nearestIndex = 0;
+    let nearestDistance = Number.POSITIVE_INFINITY;
+
+    cards.forEach((card, index) => {
+      const distance = Math.abs(card.getBoundingClientRect().left - trackStart);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestIndex = index;
+      }
+    });
+
+    setActiveProject((current) => current === nearestIndex ? current : nearestIndex);
+  };
 
   return (
     <div className="site-shell" id="top">
@@ -299,7 +348,7 @@ export default function Portfolio() {
               <h1 id="hero-title">Making ideas<br />work in the <em>real world.</em></h1>
               <p className="hero-intro">I’m <strong>Debarjun Chatterjee</strong> — a CSE student at VIT Chennai, building thoughtful AI and full-stack experiences that make technology more useful to people.</p>
               <div className="hero-actions">
-                <a className="button button--dark" href="#work">Explore selected work <ArrowDown aria-hidden="true" /></a>
+                <a className="button button--dark" href="#work"><span>Explore selected work</span><span className="button__arrow"><ArrowDown aria-hidden="true" /></span></a>
                 <a className="text-link" href="#about">A little about me <ArrowRight aria-hidden="true" /></a>
               </div>
               <div className="hero-socials" aria-label="Social links">
@@ -328,9 +377,35 @@ export default function Portfolio() {
           <div className="container">
             <div className="section-heading section-heading--work">
               <div><p className="section-kicker"><span>01</span> SELECTED WORK</p><h2 id="work-title">Curiosity, put<br />to <em>work.</em></h2></div>
-              <div className="section-heading__aside"><p>Projects at the intersection of AI, real-world problems, and people-first product design.</p><a href="https://github.com/debxarjun?tab=repositories" target="_blank" rel="noreferrer">All repositories <ArrowUpRight aria-hidden="true" /></a></div>
+              <div className="section-heading__aside">
+                <p>Projects at the intersection of AI, real-world problems, and people-first product design.</p>
+                <a href="https://github.com/debxarjun?tab=repositories" target="_blank" rel="noreferrer">All repositories <ArrowUpRight aria-hidden="true" /></a>
+                <div className="project-controls" role="group" aria-label="Featured project controls">
+                  <span className="project-counter" role="status">
+                    <b>{String(activeProject + 1).padStart(2, "0")}</b><i>/</i>{String(projects.length).padStart(2, "0")}
+                  </span>
+                  <span
+                    className="project-progress"
+                    role="progressbar"
+                    aria-label="Project gallery progress"
+                    aria-valuemin={1}
+                    aria-valuemax={projects.length}
+                    aria-valuenow={activeProject + 1}
+                  ><span style={{ width: `${((activeProject + 1) / projects.length) * 100}%` }} /></span>
+                  <button className="project-control project-control--previous" type="button" onClick={() => moveProject(-1)} disabled={activeProject === 0} aria-label="Previous project"><ArrowRight aria-hidden="true" /></button>
+                  <button className="project-control project-control--next" type="button" onClick={() => moveProject(1)} disabled={activeProject === projects.length - 1} aria-label="Next project"><ArrowRight aria-hidden="true" /></button>
+                </div>
+              </div>
             </div>
-            <div className="project-grid">{projects.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
+            <div
+              className="project-grid"
+              ref={projectTrackRef}
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Featured projects"
+              tabIndex={0}
+              onScroll={updateActiveProject}
+            >{projects.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
           </div>
         </section>
 
