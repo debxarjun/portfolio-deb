@@ -133,6 +133,7 @@ function ProjectVisual({ id }: { id: Project["id"] }) {
       <div className="hostel-flow"><div className="hostel-step"><span>01</span><b>Report</b><small>Student</small></div><i /><div className="hostel-step hostel-step--active"><span>02</span><b>Assign</b><small>Warden</small></div><i /><div className="hostel-step"><span>03</span><b>Resolve</b><small>Technician</small></div></div>
       <div className="hostel-visual__foot"><span>PRIORITY ESCALATION</span><span>STATUS · TRACKED</span></div>
     </div>
+  );
 }
 
 function ProjectCard({ project }: { project: Project }) {
