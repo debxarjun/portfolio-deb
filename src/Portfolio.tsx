@@ -56,7 +56,7 @@ const projects: Project[] = [
   {
     id: "attendance",
     number: "02",
-    category: "COMPUTER VISION · FULL-STACK",
+    category: "SMART ATTENDANCE · COMPUTER VISION",
     title: "VisageTrack",
     description:
       "A smart attendance platform combining face recognition with blink-based liveness checks, duplicate-safe daily records, analytics, and exportable reports.",
@@ -67,7 +67,7 @@ const projects: Project[] = [
   {
     id: "parking",
     number: "03",
-    category: "SMART CITY · FULL-STACK",
+    category: "SMART PARKING · FULL-STACK",
     title: "ParKing",
     description:
       "A role-based parking platform for live zone and slot management, entry-to-exit sessions, and automatic billing across customer and admin workspaces.",
