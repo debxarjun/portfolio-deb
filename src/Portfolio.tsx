@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   BarChart3,
   BrainCircuit,
+  Cog,
   Car,
 
   Code2,
@@ -426,7 +427,7 @@ export default function Portfolio() {
             <div className="hero-art" aria-label="Portrait of Debarjun Chatterjee">
               <div className="portrait-backdrop"><span>BUILT WITH CURIOSITY</span><Sparkles aria-hidden="true" /></div>
               <div className="portrait-frame"><img src={portrait} alt="Debarjun Chatterjee" fetchPriority="high" /></div>
-              <div className="floating-note floating-note--top"><span className="note-symbol"><BrainCircuit aria-hidden="true" /></span><span><b>AI with context</b><small>From research to product</small></span></div>
+              <div className="floating-note floating-note--top"><span className="note-symbol"><Cog aria-hidden="true" /></span><span><b>Thoughtful engineering</b><small>From idea to delivery</small></span></div>
               <div className="floating-note floating-note--bottom"><span className="note-symbol note-symbol--blue"><Code2 aria-hidden="true" /></span><span><b>Built end to end</b><small>Design · data · delivery</small></span></div>
               <span className="hero-index">DC / {new Date().getFullYear()}</span>
             </div>
@@ -506,7 +507,7 @@ export default function Portfolio() {
 
         <section className="contact-section section" id="contact" aria-labelledby="contact-title">
           <div className="container contact-card">
-            <div className="contact-card__art" aria-hidden="true" data-reveal="up"><span>LET’S MAKE</span><div className="contact-orbit"><Sparkles /><i /><i /></div><span>SOMETHING USEFUL</span></div>
+            <div className="contact-card__art" aria-hidden="true" data-reveal="up"><span>LET’S MAKE</span><div className="contact-orbit"><Wrench aria-hidden="true" /><i /><i /></div><span>SOMETHING USEFUL</span></div>
             <div className="contact-card__content" data-reveal="up" data-reveal-delay="100"><p className="section-kicker"><span>04</span> YOUR MOVE</p><h2 id="contact-title">Have a good<br />problem to <em>solve?</em></h2><p>I’m always glad to hear about internships, research, and projects with a thoughtful challenge.</p><a className="button button--lime" href="mailto:devchatterjee1707@gmail.com">Start a conversation <ArrowUpRight aria-hidden="true" /></a><span className="contact-email">devchatterjee1707@gmail.com</span></div>
           </div>
         </section>
