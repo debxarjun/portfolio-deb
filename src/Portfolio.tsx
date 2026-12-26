@@ -3,7 +3,6 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  BarChart3,
   BrainCircuit,
   Cog,
   Car,
@@ -14,6 +13,7 @@ import {
   Linkedin,
   Mail,
   Menu,
+  ShoppingBag,
   ShieldCheck,
   Sparkles,
   Users,
@@ -30,7 +30,7 @@ const links = [
 ];
 
 type Project = {
-  id: "trust" | "echosight" | "student" | "hostelfix" | "attendance" | "parking" | "blinkmorse";
+  id: "trust" | "echosight" | "hostelfix" | "attendance" | "parking" | "blinkmorse" | "quickkart";
   number: string;
   category: string;
   title: string;
@@ -44,53 +44,8 @@ type Project = {
 
 const projects: Project[] = [
   {
-    id: "trust",
-    number: "01",
-    category: "AI · RESEARCH",
-    title: "AITrustScore",
-    description:
-      "A claim-by-claim trust framework for AI-generated writing. It weighs evidence, source quality, agreement, contradictions, and certainty, then explains how each factor shaped the score.",
-    tags: ["Explainable AI", "Evidence scoring", "React · FastAPI"],
-    href: "https://github.com/debxarjun/AITrustScore",
-    icon: ShieldCheck,
-  },
-  {
-    id: "attendance",
-    number: "02",
-    category: "SMART ATTENDANCE · COMPUTER VISION",
-    title: "VisageTrack",
-    description:
-      "A smart attendance platform combining face recognition with blink-based liveness checks, duplicate-safe daily records, analytics, and exportable reports.",
-    tags: ["Next.js · FastAPI", "MediaPipe · OpenCV", "PostgreSQL"],
-    href: "https://github.com/debxarjun/Smart-Attendance",
-    icon: Users,
-  },
-  {
-    id: "parking",
-    number: "03",
-    category: "SMART PARKING · FULL-STACK",
-    title: "ParKing",
-    description:
-      "A role-based parking platform for live zone and slot management, entry-to-exit sessions, and automatic billing across customer and admin workspaces.",
-    tags: ["React · Express", "MongoDB", "JWT · Parking sessions"],
-    href: "https://github.com/debxarjun/smart-parking",
-    icon: Car,
-  },
-  {
-    id: "echosight",
-    number: "04",
-    category: "ACCESSIBILITY · COMPUTER VISION",
-    title: "EchoSight",
-    description:
-      "An accessibility-first vision assistant concept that turns everyday visual information—from signs to packaging—into clearer, spoken guidance.",
-    tags: ["Accessible design", "Vision AI", "Voice interface"],
-    href: "https://github.com/debxarjun/echosight",
-    live: "https://echosight-one.vercel.app/",
-    icon: Eye,
-  },
-  {
     id: "hostelfix",
-    number: "05",
+    number: "01",
     category: "FULL-STACK · LIVE DEMO",
     title: "HostelFix",
     description:
@@ -101,8 +56,65 @@ const projects: Project[] = [
     icon: Wrench,
   },
   {
-    id: "blinkmorse",
+    id: "quickkart",
+    number: "02",
+    category: "E-COMMERCE · FULL-STACK",
+    title: "QuickKart",
+    description:
+      "A full-stack grocery delivery app with a searchable storefront, persistent cart, secure checkout, and dedicated customer, admin, and delivery workflows.",
+    tags: ["Next.js · TypeScript", "Supabase · PostgreSQL", "Razorpay · Checkout"],
+    href: "https://github.com/debxarjun/quickkart",
+    live: "https://quickkart-pink.vercel.app/",
+    icon: ShoppingBag,
+  },
+  {
+    id: "attendance",
+    number: "03",
+    category: "SMART ATTENDANCE · COMPUTER VISION",
+    title: "VisageTrack",
+    description:
+      "A smart attendance platform combining face recognition with blink-based liveness checks, duplicate-safe daily records, analytics, and exportable reports.",
+    tags: ["Next.js · FastAPI", "MediaPipe · OpenCV", "PostgreSQL"],
+    href: "https://github.com/debxarjun/Smart-Attendance",
+    icon: Users,
+  },
+  {
+    id: "parking",
+    number: "04",
+    category: "SMART PARKING · FULL-STACK",
+    title: "ParKing",
+    description:
+      "A role-based parking platform for live zone and slot management, entry-to-exit sessions, and automatic billing across customer and admin workspaces.",
+    tags: ["React · Express", "MongoDB", "JWT · Parking sessions"],
+    href: "https://github.com/debxarjun/smart-parking",
+    icon: Car,
+  },
+  {
+    id: "echosight",
+    number: "05",
+    category: "ACCESSIBILITY · COMPUTER VISION",
+    title: "EchoSight",
+    description:
+      "An accessibility-first vision assistant concept that turns everyday visual information—from signs to packaging—into clearer, spoken guidance.",
+    tags: ["Accessible design", "Vision AI", "Voice interface"],
+    href: "https://github.com/debxarjun/echosight",
+    live: "https://echosight-one.vercel.app/",
+    icon: Eye,
+  },
+  {
+    id: "trust",
     number: "06",
+    category: "AI · RESEARCH",
+    title: "AITrustScore",
+    description:
+      "A claim-by-claim trust framework for AI-generated writing. It weighs evidence, source quality, agreement, contradictions, and certainty, then explains how each factor shaped the score.",
+    tags: ["Explainable AI", "Evidence scoring", "React · FastAPI"],
+    href: "https://github.com/debxarjun/AITrustScore",
+    icon: ShieldCheck,
+  },
+  {
+    id: "blinkmorse",
+    number: "07",
     category: "ACCESSIBILITY · COMPUTER VISION",
     title: "Blink Morse",
     description:
@@ -110,17 +122,6 @@ const projects: Project[] = [
     tags: ["Flask · OpenCV · dlib", "Blink-to-Morse", "Accessible input"],
     href: "https://github.com/debxarjun/morse-code-to-text",
     icon: Eye,
-  },
-  {
-    id: "student",
-    number: "07",
-    category: "MACHINE LEARNING · DATA QUALITY",
-    title: "Student Dropout Predictor",
-    description:
-      "On 4,424 records, this three-outcome model compares realistic first-semester features with a second-semester leakage upper bound—reporting the gap instead of hiding it.",
-    tags: ["Random Forest", "Feature engineering", "Model evaluation"],
-    href: "https://github.com/debxarjun/student-dropout-predictor",
-    icon: BarChart3,
   },
 ];
 function ProjectVisual({ id }: { id: Project["id"] }) {
@@ -153,12 +154,17 @@ function ProjectVisual({ id }: { id: Project["id"] }) {
     );
   }
 
-  if (id === "student") {
+  if (id === "quickkart") {
     return (
-      <div className="model-visual" aria-hidden="true" data-reveal="up" data-reveal-delay="45">
-        <div className="model-visual__head"><span className="mini-label">EARLY-WARNING MODEL</span><span className="model-pill">Random Forest</span></div>
-        <div className="model-score"><div><strong>75.0<span>%</span></strong><b>Accuracy</b></div><div><strong>0.655</strong><b>Macro-F1</b></div><small>Random Forest · early-warning features</small></div>
-        <div className="model-chart"><div className="model-axis"><span>FEATURES</span><span>OUTCOMES</span></div><div className="model-flow"><div><i /><i /><i /><i /></div><span className="flow-line" /><div className="outcome-nodes"><i /><i /><i /></div></div><div className="model-labels"><span>Academic signals</span><span>3 classes</span></div></div>
+      <div className="quickkart-visual" aria-hidden="true" data-reveal="up" data-reveal-delay="45">
+        <div className="quickkart-visual__head"><span className="mini-label">QUICKKART / STORE</span><span className="quickkart-live"><i /> OPEN</span></div>
+        <div className="quickkart-order">
+          <div className="quickkart-bag"><ShoppingBag /><span>03</span></div>
+          <div><small>ORDER READY</small><b>Fresh picks,<br />at your door.</b></div>
+          <strong>₹ 428</strong>
+        </div>
+        <div className="quickkart-categories"><span>FRESH <i>12 items</i></span><span>DAILY <i>08 items</i></span><span>HOME <i>24 items</i></span></div>
+        <div className="quickkart-visual__foot"><span>STORE → CART → DELIVERY</span><ShoppingBag /></div>
       </div>
     );
   }
@@ -674,4 +680,5 @@ export default function Portfolio() {
     </div>
   );
 }
+
 
