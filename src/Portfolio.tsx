@@ -519,6 +519,13 @@ export default function Portfolio() {
     const cards = Array.from(track.querySelectorAll<HTMLElement>(".project-card"));
     if (!cards.length) return;
 
+    const isAtEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    if (isAtEnd) {
+      const lastIndex = cards.length - 1;
+      setActiveProject((current) => current === lastIndex ? current : lastIndex);
+      return;
+    }
+
     const trackStyle = window.getComputedStyle(track);
     const trackStart =
       track.getBoundingClientRect().left +
