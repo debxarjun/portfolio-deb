@@ -218,6 +218,156 @@ function ProjectVisual({ id }: { id: Project["id"] }) {
   );
 }
 
+function ParticlePortrait({ src, alt }: { src: string; alt: string }) {
+  const imageRef = useRef<HTMLImageElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [settled, setSettled] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  useEffect(() => {
+    const image = imageRef.current;
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+
+    if (!image || !canvas || !context) {
+      setSettled(true);
+      return;
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setSettled(true);
+      return;
+    }
+
+    let frame = 0;
+    let cancelled = false;
+
+    const revealPhoto = () => setSettled(true);
+
+    const assemblePortrait = () => {
+      if (cancelled) return;
+
+      const bounds = canvas.getBoundingClientRect();
+      const width = Math.round(bounds.width);
+      const height = Math.round(bounds.height);
+
+      if (!image.naturalWidth || width < 1 || height < 1) {
+        revealPhoto();
+        return;
+      }
+
+      const sampleCanvas = document.createElement("canvas");
+      sampleCanvas.width = width;
+      sampleCanvas.height = height;
+      const sampleContext = sampleCanvas.getContext("2d", { willReadFrequently: true });
+
+      if (!sampleContext) {
+        revealPhoto();
+        return;
+      }
+
+      const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+      const imageWidth = image.naturalWidth * scale;
+      const imageHeight = image.naturalHeight * scale;
+      sampleContext.drawImage(
+        image,
+        (width - imageWidth) * 0.5,
+        (height - imageHeight) * 0.37,
+        imageWidth,
+        imageHeight,
+      );
+
+      const pixels = sampleContext.getImageData(0, 0, width, height).data;
+      const particles: Array<{
+        x: number;
+        y: number;
+        fromX: number;
+        fromY: number;
+        delay: number;
+        color: string;
+      }> = [];
+      const spacing = width < 300 ? 5 : 6;
+
+      for (let y = 2; y < height; y += spacing) {
+        for (let x = 2; x < width; x += spacing) {
+          const pixel = (y * width + x) * 4;
+          if (pixels[pixel + 3] < 16) continue;
+
+          particles.push({
+            x,
+            y,
+            fromX: Math.random() * width * 2 - width * 0.5,
+            fromY: Math.random() * height * 2 - height * 0.5,
+            delay: Math.random() * 0.22,
+            color: `rgb(${pixels[pixel]}, ${pixels[pixel + 1]}, ${pixels[pixel + 2]})`,
+          });
+        }
+      }
+
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      const start = performance.now();
+      const duration = 2200;
+
+      const draw = (now: number) => {
+        if (cancelled) return;
+
+        const progress = Math.min((now - start) / duration, 1);
+        context.clearRect(0, 0, width, height);
+
+        particles.forEach((particle) => {
+          const localProgress = Math.max(0, Math.min(
+            1,
+            (progress - particle.delay) / (1 - particle.delay),
+          ));
+          const ease = 1 - Math.pow(1 - localProgress, 3);
+          const x = particle.fromX + (particle.x - particle.fromX) * ease;
+          const y = particle.fromY + (particle.y - particle.fromY) * ease;
+          const size = 1.2 + ease * 1.1;
+
+          context.fillStyle = particle.color;
+          context.globalAlpha = 0.45 + localProgress * 0.55;
+          context.fillRect(x, y, size, size);
+        });
+
+        context.globalAlpha = 1;
+
+        if (progress < 1) {
+          frame = window.requestAnimationFrame(draw);
+        } else {
+          revealPhoto();
+        }
+      };
+
+      frame = window.requestAnimationFrame(draw);
+    };
+
+    if (image.complete) {
+      if (image.naturalWidth) assemblePortrait();
+      else revealPhoto();
+    } else {
+      image.addEventListener("load", assemblePortrait, { once: true });
+      image.addEventListener("error", revealPhoto, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(frame);
+      image.removeEventListener("load", assemblePortrait);
+      image.removeEventListener("error", revealPhoto);
+    };
+  }, [src]);
+
+  return (
+    <div className={`portrait-frame ${settled ? "portrait-frame--settled" : "portrait-frame--forming"}`}>
+      <img ref={imageRef} className="portrait-frame__image" src={src} alt={alt} fetchPriority="high" />
+      <canvas ref={canvasRef} className="portrait-frame__particles" aria-hidden="true" />
+    </div>
+  );
+}
+
 function ProjectCard({ project }: { project: Project }) {
   const Icon = project.icon;
 
@@ -426,7 +576,7 @@ export default function Portfolio() {
 
             <div className="hero-art" aria-label="Portrait of Debarjun Chatterjee">
               <div className="portrait-backdrop"><span>BUILT WITH CURIOSITY</span><Sparkles aria-hidden="true" /></div>
-              <div className="portrait-frame"><img src={portrait} alt="Debarjun Chatterjee" fetchPriority="high" /></div>
+              <ParticlePortrait src={portrait} alt="Debarjun Chatterjee" />
               <div className="floating-note floating-note--top"><span className="note-symbol"><Cog aria-hidden="true" /></span><span><b>Thoughtful engineering</b><small>From idea to delivery</small></span></div>
               <div className="floating-note floating-note--bottom"><span className="note-symbol note-symbol--blue"><Code2 aria-hidden="true" /></span><span><b>Built end to end</b><small>Design · data · delivery</small></span></div>
               <span className="hero-index">DC / {new Date().getFullYear()}</span>
