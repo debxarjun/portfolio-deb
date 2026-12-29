@@ -71,7 +71,7 @@ const projects: Project[] = [
     id: "attendance",
     number: "03",
     category: "SMART ATTENDANCE · COMPUTER VISION",
-    title: "VisageTrack",
+    title: "Attendly",
     description:
       "A smart attendance platform combining face recognition with blink-based liveness checks, duplicate-safe daily records, analytics, and exportable reports.",
     tags: ["Next.js · FastAPI", "MediaPipe · OpenCV", "PostgreSQL"],
@@ -172,7 +172,7 @@ function ProjectVisual({ id }: { id: Project["id"] }) {
   if (id === "attendance") {
     return (
       <div className="attendance-visual" aria-hidden="true" data-reveal="up" data-reveal-delay="45">
-        <div className="attendance-visual__head"><span className="mini-label">VISAGETRACK / RECOGNITION</span><span className="attendance-live"><i /> LIVE</span></div>
+        <div className="attendance-visual__head"><span className="mini-label">ATTENDLY / RECOGNITION</span><span className="attendance-live"><i /> LIVE</span></div>
         <div className="attendance-scan">
           <div className="attendance-face"><Eye /><i /></div>
           <div className="attendance-checks"><span>BLINK LIVENESS</span><b><i /></b><span>IDENTITY MATCH</span><b><i /></b></div>
@@ -654,7 +654,7 @@ export default function Portfolio() {
                 <div><span>AI & DATA</span><p>Python <i>·</i> NLP <i>·</i> Explainable AI <i>·</i> Model evaluation</p></div>
                 <ArrowUpRight aria-hidden="true" />
               </a>
-              <a className="toolkit-row" data-reveal="left" data-reveal-delay="60" href="#project-attendance" aria-label="View VisageTrack, a full-stack project">
+              <a className="toolkit-row" data-reveal="left" data-reveal-delay="60" href="#project-attendance" aria-label="View Attendly, a smart attendance project">
                 <span className="toolkit-icon"><Code2 aria-hidden="true" /></span>
                 <div><span>PRODUCT ENGINEERING</span><p>TypeScript <i>·</i> React <i>·</i> Next.js <i>·</i> FastAPI</p></div>
                 <ArrowUpRight aria-hidden="true" />
